@@ -80,6 +80,8 @@ type
   TRetrieveCSVDataRec       = model.base.TRetrieveCSVDataRec;
   PRetrieveCSVDataRec       = model.base.PRetrieveCSVDataRec;
 
+  TPutZMode                 = model.base.TPutZMode;
+
 { utility functions, here we publicly export these functions, to be made available
   in other units, that can't /see/ us, for import :o) gotta love FPC \o/\ö/\o/ }
 function Pch2Str(aPch: pchar): string; public name 'BC_PCH2STR';

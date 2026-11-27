@@ -9,7 +9,7 @@ interface
 
 uses
   SysUtils, Classes, TypInfo, Variants, Math, DateUtils, StrUtils,
-  model.intf, uIGWSWDataProvider, GWSWTypes, MappingManager,
+  model.intf, model.base, uIGWSWDataProvider, GWSWTypes, MappingManager,
   exportprogressreporter.intf, GWSWValidationConfig, GWSWValidation, ExportConfig,
   StelselIndex;
 
@@ -58,8 +58,8 @@ type
                                                 DefaultMonth: Integer = 1): TDateTime;
       function DateToOroxFormat(DateValue: TDateTime): string; inline;  // OROX/RDF has date as time in format: YYYY-MM-DD
       function IsValidDate(const Value: TDateTime): Boolean; inline;
-      function ConvertWKTToGML(const WKT: string): string;
-      function ConvertWKTToGMLLineString(const WKT: string): string;
+      function ConvertWKTToGML(const WKT: string; IncludeZ: Boolean = True): string;
+      function ConvertWKTToGMLLineString(const WKT: string; ZMode: TPutZMode = pzmWKTGeometry; BobBegin: Double = NaN; BobEind: Double = NaN): string;
       function CreateGMLPoint(X, Y, Z: Double): string;
       function CreateGMLLineString(const Points: array of Double): string;
       procedure ParsePersleidingGeometry(Persleiding: PGWSWPersleiding);
@@ -1889,20 +1889,24 @@ begin
   Result:= (not IsNaN(Value)) and (Value > 0);
 end;
 
-function TOroxExport.ConvertWKTToGML(const WKT: string): string;
+function TOroxExport.ConvertWKTToGML(const WKT: string; IncludeZ: Boolean): string;
 var
   X, Y, Z: Double;
 begin
-  Z:= Default_Z_Value; // Give Z a large negative default value. then there is no Z and otherwise there is a Z value
+  Z:= Default_Z_Value;
   if ParseWKTPoint(WKT, X, Y, Z) then begin
-    // Use existing CreateGMLPoint with the parsed coordinates
+    if not IncludeZ then
+      // Z-as niet meenemen: forceer 2D door Z op de default te zetten.
+      // CreateGMLPoint schrijft dan srsDimension="2".  Moet beter worden. de controle Z > Default_Z_Value zorgt er nu voor dat het goed gaat.
+      Z:= Default_Z_Value;
+
     Result:= CreateGMLPoint(X, Y, Z);
   end
   else begin
-    // Fallback: Use CreateGMLPoint with default values    --> Kan eigenlijk niet
-    Result:= CreateGMLPoint(0, 0, 0);
-    ReportError('Let op onjuiste geometrie getroffen. omgezet naar default waarden x=0, y=0, z=0'); { #todo : Taalinstelling }
-    { #note : Mag niet voorkomen. Er moet vooraf op geom gecontrleerd gaan worden }
+    // Fallback: 2D, geen ongeldige Z=0 in de output
+    Result:= CreateGMLPoint(0, 0, Default_Z_Value);
+    ReportError('Let op onjuiste geometrie getroffen. omgezet naar default waarden x=0, y=0.'); { #todo : Taalinstelling }
+    { #note : Mag niet voorkomen. Er moet vooraf op geom gecontroleerd gaan worden }
   end;
 end;
 
@@ -2139,7 +2143,8 @@ begin
              srsDimension + '\">' + PosList + '</gml:posList></gml:LineString>';
 end;
 
-function TOroxExport.ConvertWKTToGMLLineString(const WKT: string): string;
+function TOroxExport.ConvertWKTToGMLLineString(const WKT: string;
+  ZMode: TPutZMode; BobBegin: Double; BobEind: Double): string;
 var
   Inner: string;
   i: Integer;
@@ -2149,8 +2154,11 @@ var
   x, y, z: Double;
   FS: TFormatSettings;
   PosList: string;
-  HasZValues: Boolean;
   FirstPointTokens: Integer;
+  Xs, Ys, Zs: array of Double;
+  CumDist: array of Double;
+  TotalDist, t: Double;
+  WriteZ, BobBeginValid, BobEindValid: Boolean;
 
   function TrimAndCollapseSpaces(const S: string): string;
   var
@@ -2195,17 +2203,11 @@ var
 
 begin
   Result:= '';
-
   if Trim(WKT) = '' then Exit;
-
-  // Case-insensitieve type check
   if Pos('LINESTRING', UpperCase(WKT)) = 0 then Exit;
 
-  // Vind de eerste open haak — start van coördinaten
   StartPos:= FindContentStart(WKT);
   if StartPos = 0 then Exit;
-
-  // Vind bijbehorende sluitende haak
   EndPos:= FindMatchingClose(WKT, StartPos);
   if EndPos = 0 then Exit;
 
@@ -2218,62 +2220,102 @@ begin
   PointTokens:= TStringList.Create;
   CoordTokens:= TStringList.Create;
   try
-    // Split punten op komma
     PointTokens.StrictDelimiter:= True;
     PointTokens.Delimiter:= ',';
     PointTokens.DelimitedText:= Inner;
 
-    PosList:= '';
-    HasZValues:= False;
+    SetLength(Xs, PointTokens.Count);
+    SetLength(Ys, PointTokens.Count);
+    SetLength(Zs, PointTokens.Count);
     FirstPointTokens:= 0;
 
+    // Stap 1: parse alle punten
     for i:= 0 to PointTokens.Count - 1 do begin
       pTok:= TrimAndCollapseSpaces(PointTokens[i]);
       if pTok = '' then Continue;
 
-      // Tabs → spatie
       pTok:= StringReplace(pTok, #9, ' ', [rfReplaceAll]);
       pTok:= TrimAndCollapseSpaces(pTok);
 
       CoordTokens.Clear;
       ExtractStrings([' '], [], PChar(pTok), CoordTokens);
 
-      x:= 0;
-      y:= 0;
-      z:= 0;
+      x:= 0; y:= 0; z:= 0;
+      if CoordTokens.Count >= 1 then TryStrToFloat(CoordTokens[0], x, FS);
+      if CoordTokens.Count >= 2 then TryStrToFloat(CoordTokens[1], y, FS);
+      if CoordTokens.Count >= 3 then TryStrToFloat(CoordTokens[2], z, FS);
 
-      if CoordTokens.Count >= 1 then
-        TryStrToFloat(CoordTokens[0], x, FS);
+      Xs[i]:= x;
+      Ys[i]:= y;
+      Zs[i]:= z;
 
-      if CoordTokens.Count >= 2 then
-        TryStrToFloat(CoordTokens[1], y, FS);
+      if (i = 0) then
+        FirstPointTokens:= CoordTokens.Count;
+    end;
 
-      if CoordTokens.Count >= 3 then begin
-        TryStrToFloat(CoordTokens[2], z, FS);
-        if i = 0 then
-          FirstPointTokens:= CoordTokens.Count;
+    if Length(Xs) = 0 then Exit;
+
+    // Stap 2: bepaal of we Z schrijven
+    BobBeginValid:= (not IsNaN(BobBegin)) and (BobBegin > Default_Z_Value);
+    BobEindValid:= (not IsNaN(BobEind)) and (BobEind > Default_Z_Value);
+
+    case ZMode of
+      pzmNone:
+        WriteZ:= False;
+      pzmCalculated:
+        WriteZ:= (FirstPointTokens >= 3) or BobBeginValid or BobEindValid;
+      else { pzmWKTGeometry }
+        WriteZ:= (FirstPointTokens >= 3);
+    end;
+
+    // Stap 3: bij pzmCalculated de Z vervangen door geïnterpoleerde BOB
+    if (ZMode = pzmCalculated) and WriteZ and BobBeginValid and BobEindValid then begin
+      SetLength(CumDist, Length(Xs));
+      CumDist[0]:= 0;
+      for i:= 1 to Length(Xs) - 1 do
+        CumDist[i]:= CumDist[i-1] + Sqrt(Sqr(Xs[i] - Xs[i-1]) + Sqr(Ys[i] - Ys[i-1]));
+
+      TotalDist:= CumDist[Length(Xs) - 1];
+
+      if TotalDist > 0 then begin
+        for i:= 0 to Length(Xs) - 1 do begin
+          t:= CumDist[i] / TotalDist;
+          Zs[i]:= BobBegin + t * (BobEind - BobBegin);
+        end;
+      end
+      else begin
+        // Alle punten op dezelfde XY: geen zinvolle interpolatie, gebruik BobBegin
+        for i:= 0 to Length(Xs) - 1 do
+          Zs[i]:= BobBegin;
       end;
+    end
+    else if (ZMode = pzmCalculated) and WriteZ then begin
+      // Slechts één van beide BOB-waarden beschikbaar: gebruik die voor de
+      // bijbehorende uiteinden, laat de rest ongemoeid.
+      if BobBeginValid then Zs[0]:= BobBegin;
+      if BobEindValid then Zs[Length(Xs) - 1]:= BobEind;
+    end;
 
-      if PosList <> '' then
-        PosList:= PosList + ' ';
+    // Stap 4: bouw posList
+    PosList:= '';
+    for i:= 0 to Length(Xs) - 1 do begin
+      if PosList <> '' then PosList:= PosList + ' ';
 
-      // Bepaal dynamisch of we 2D of 3D schrijven
-      // Alleen 3D als het eerste punt 3 coördinaten had
-      if FirstPointTokens >= 3 then
+      if WriteZ then
         PosList:= PosList +
-          FloatToOrox(x, 3) + ' ' +
-          FloatToOrox(y, 3) + ' ' +
-          FloatToOrox(z, 3)
+          FloatToOrox(Xs[i], 3) + ' ' +
+          FloatToOrox(Ys[i], 3) + ' ' +
+          FloatToOrox(Zs[i], 3)
       else
         PosList:= PosList +
-          FloatToOrox(x, 3) + ' ' +
-          FloatToOrox(y, 3);
+          FloatToOrox(Xs[i], 3) + ' ' +
+          FloatToOrox(Ys[i], 3);
     end;
 
     if PosList = '' then Exit;
 
-    // Bepaal srsDimension op basis van eerste punt
-    if FirstPointTokens >= 3 then
+    // Stap 5: wrap in GML
+    if WriteZ then
       Result:=
         '<gml:LineString xmlns:gml=\"http://www.opengis.net/gml/3.2\">' +
         '<gml:posList srsDimension=\"3\">' + PosList + '</gml:posList>' +
@@ -2390,24 +2432,66 @@ procedure TOroxExport.AddPutOrientatie(SL: TStringList; const Put: PGWSWPut);
 var
   GMLString: string;
   HasMaaiveldhoogte: Boolean;
+  ZBinnenOnderkant: Double;
 begin
   SL.Add(':' + Put^.GUID + '_ori');
   SL.Add('  rdf:type      gwsw:Putorientatie ;');
   SL.Add('  gwsw:hasAspect  [');
   SL.Add('    rdf:type      gwsw:Punt ;');
 
-  // Gebruik WKT geometrie als beschikbaar, anders CreateGMLPoint
-  if Put^.HasWKTGeometry and (Put^.WKTGeometry <> '') then begin
-    GMLString:= ConvertWKTToGML(Put^.WKTGeometry);
-    SL.Add('    gwsw:hasValue "' + GMLString + '"^^geo:gmlLiteral');
-  end
-  else begin
-    SL.Add('    gwsw:hasValue "' + CreateGMLPoint(Put^.X, Put^.Y, Put^.Z) + '"^^geo:gmlLiteral');
+  HasMaaiveldhoogte:= (not IsNaN(Put^.Maaiveldhoogte)) and
+                      (Put^.Maaiveldhoogte > Default_Z_Value);
+
+  case fExportConfig.PutZMode of
+    pzmNone:
+      // Geen Z: altijd 2D, ook als de bron-WKT 3D is
+      begin
+        if Put^.HasWKTGeometry and (Put^.WKTGeometry <> '') then
+          GMLString:= ConvertWKTToGML(Put^.WKTGeometry, False)
+        else
+          GMLString:= CreateGMLPoint(Put^.X, Put^.Y, Default_Z_Value);
+      end;
+
+    pzmWKTGeometry:
+      // Z uit de bron-WKT; een 2D-bron-WKT blijft 2D
+      begin
+        if Put^.HasWKTGeometry and (Put^.WKTGeometry <> '') then
+          GMLString:= ConvertWKTToGML(Put^.WKTGeometry, True)
+        else if (not IsNaN(Put^.Z)) and (Put^.Z > Default_Z_Value) then
+          GMLString:= CreateGMLPoint(Put^.X, Put^.Y, Put^.Z)
+        else
+          GMLString:= CreateGMLPoint(Put^.X, Put^.Y, Default_Z_Value);
+      end;
+
+    pzmCalculated:
+      // Conform RIONED/GWSW-OroX uitwisselprotocol is de Z-waarde de BINNENONDERKANT
+      // van de put:  Z = maaiveldhoogte (m) − puthoogte (mm → m).
+      begin
+        if HasMaaiveldhoogte then begin
+          if Put^.Hoogte > 0 then
+            ZBinnenOnderkant:= Put^.Maaiveldhoogte - (Put^.Hoogte / 1000.0)
+          else
+            // Geen geldige puthoogte (0/leeg): val terug op maaiveldhoogte.
+            // ValidatePutHeight heeft dit geval al als fout gerapporteerd.
+            ZBinnenOnderkant:= Put^.Maaiveldhoogte;
+
+          GMLString:= CreateGMLPoint(Put^.X, Put^.Y, ZBinnenOnderkant);
+        end
+        else if Put^.HasWKTGeometry and (Put^.WKTGeometry <> '') then
+          GMLString:= ConvertWKTToGML(Put^.WKTGeometry, True)
+        else if (not IsNaN(Put^.Z)) and (Put^.Z > Default_Z_Value) then
+          GMLString:= CreateGMLPoint(Put^.X, Put^.Y, Put^.Z)
+        else
+          GMLString:= CreateGMLPoint(Put^.X, Put^.Y, Default_Z_Value);
+      end;
+
+  else
+    // Onbekende/ongeldige modus: veilige fallback, geen Z
+    GMLString:= CreateGMLPoint(Put^.X, Put^.Y, Default_Z_Value);
   end;
 
+  SL.Add('    gwsw:hasValue "' + GMLString + '"^^geo:gmlLiteral');
   SL.Add('  ] ;');
-
-  HasMaaiveldhoogte:= not IsNaN(Put^.Maaiveldhoogte);
 
   // Controleer of maaiveldhoogte geëxporteerd moet worden (zoals in AddPutKenmerken)
   if fExportConfig.IncludePutMaaiveldhoogte then begin
@@ -2887,7 +2971,11 @@ begin
   SL.Add('  gwsw:hasAspect  [ rdf:type gwsw:Lijn ;');
 
   if Leiding^.HasWKTGeometry and (Leiding^.WKTGeometry <> '') then begin
-    GMLString:= ConvertWKTToGMLLineString(Leiding^.WKTGeometry);
+    GMLString:= ConvertWKTToGMLLineString(
+      Leiding^.WKTGeometry,
+      fExportConfig.PutZMode,
+      Leiding^.BobBegin,
+      Leiding^.BobEind);
     SL.Add('    gwsw:hasValue "' + GMLString + '"^^geo:gmlLiteral ] ;');
   end
   else begin

@@ -10,7 +10,11 @@ All notable changes to this project will be documented in this file.
 
 ### Fixed
 
-## [0.5.3.2] - 2026-11-13
+## [0.5.4.0] - 2026-11-27
+### Added
+- Z value for sewer pits and sewer lines
+
+## [0.5.3.2] - 2026-11-14
 ### Added
 - Sewer pipe connection added
 

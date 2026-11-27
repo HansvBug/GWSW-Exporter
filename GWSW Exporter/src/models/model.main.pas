@@ -123,7 +123,7 @@ end;
 function TModelMain.CreateCSVDataProvider(const FileName: string;
   Delimiter: Char; QuoteChar: Char; HasHeader: Boolean): IGWSWDataProvider;
 begin
-  Result := TCSVDataProvider.Create(FileName, Delimiter, QuoteChar, HasHeader);
+  Result:= TCSVDataProvider.Create(FileName, Delimiter, QuoteChar, HasHeader);
 end;
 
 procedure TModelMain.ReportProgressMsg(const Message: string);
@@ -484,6 +484,7 @@ begin
         lMerged.setIncludePutBegindatum:= setIncludePutBegindatum;
         lMerged.setIncludePutEinddatum:= setIncludePutEinddatum;
         lMerged.setIncludePutMaaiveldhoogte:= setIncludePutMaaiveldhoogte;
+        lMerged.setPutZMode:= setPutZMode;
 
         // Export — Leiding
         lMerged.setIncludeLeidingLengte:= setIncludeLeidingLengte;

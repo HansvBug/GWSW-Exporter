@@ -8,11 +8,12 @@ unit common.consts;
 {$mode objfpc}{$H+}
 interface (* this unit collects nearly all constants & is referenced in most units *)
 uses classes, sysutils, obs_prosu;
+
 const
   { Application constants }
-  Application_version            = '0.5.3.2';
+  Application_version            = '0.5.4.0';
   Application_initial_start_date = '12-12-2025';
-  Application_build_date         = '14-11-2026';
+  Application_build_date         = '27-11-2026';
 
   DefaultOroXFileExt = 'orox.ttl'; // Is prescribed in this way.
 

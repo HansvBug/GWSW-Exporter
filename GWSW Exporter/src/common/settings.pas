@@ -83,6 +83,7 @@ begin
   Result.IncludePutMaaiveldhoogte:= fAllSettings.setIncludePutMaaiveldhoogte;
   Result.IncludePutBegindatum:= fAllSettings.setIncludePutBegindatum;
   Result.IncludePutEinddatum:= fAllSettings.setIncludePutEinddatum;
+  Result.PutZMode:= fAllSettings.setPutZMode;
 
   Result.IncludeLeidingLengte:= fAllSettings.setIncludeLeidingLengte;
   Result.IncludeLeidingBreedte:= fAllSettings.setIncludeLeidingBreedte;
@@ -163,6 +164,7 @@ begin
   fAllSettings.setIncludePutBegindatum:= True;
   fAllSettings.setIncludePutEinddatum:= False;
   fAllSettings.setIncludePutMaaiveldhoogte:= True;
+  fAllSettings.setPutZMode:= pzmCalculated;
 
   // Export — Leiding
   fAllSettings.setIncludeLeidingLengte:= True;
@@ -248,6 +250,7 @@ begin
     fAllSettings.setIncludePutBegindatum:= lIni.ReadBool('Export', 'IncludePutBegindatum', True);
     fAllSettings.setIncludePutEinddatum:= lIni.ReadBool('Export', 'IncludePutEinddatum', False);
     fAllSettings.setIncludePutMaaiveldhoogte:= lIni.ReadBool('Export', 'IncludePutMaaiveldhoogte', True);
+    FAllSettings.setPutZMode:= TPutZMode(lIni.ReadInteger('Put', 'ZMode', Integer(pzmCalculated)));
 
     // Export — Leiding
     fAllSettings.setIncludeLeidingLengte:= lIni.ReadBool('Export', 'IncludeLeidingLengte', True);
@@ -342,6 +345,7 @@ begin
     lIni.WriteBool('Export', 'IncludePutEinddatum', fAllSettings.setIncludePutEinddatum);
     lIni.WriteBool('Export', 'IncludePutDiameter', fAllSettings.setIncludePutDiameter);
     lIni.WriteBool('Export', 'IncludePutMaaiveldhoogte', fAllSettings.setIncludePutMaaiveldhoogte);
+    lIni.WriteInteger('Put', 'ZMode', Integer(FAllSettings.setPutZMode));
 
     // Export — Leiding
     lIni.WriteBool('Export', 'IncludeLeidingLengte', fAllSettings.setIncludeLeidingLengte);

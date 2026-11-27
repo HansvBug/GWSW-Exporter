@@ -112,6 +112,13 @@ chkIncludePutFundering=Foundation
 chkIncludePutBegindatum=Start date
 chkIncludePutEinddatum=End date
 chkIncludePutMaaiveldhoogte=Ground level
+chkIncludePutZas=Z-axis
+
+chkManholesCheckAll=Select all
+chkPipelinesCheckAll=Select all
+chkMechanicalPipelineCheckAll=Select all
+chkGullyCheckAll=Select all
+
 
 gbPipelines=Pipelines
 chkIncludeLeidingLengte=Length

@@ -150,7 +150,7 @@ begin
 
     // Hoogtes
     Ini.WriteInteger(Section, 'MinZCoord', fGWSWConfig.MinZCoord);
-    Ini.WriteInteger(Section, 'MazZCoord', fGWSWConfig.MaxZCoord);
+    Ini.WriteInteger(Section, 'MaxZCoord', fGWSWConfig.MaxZCoord);
   finally
     Ini.Free;
   end;

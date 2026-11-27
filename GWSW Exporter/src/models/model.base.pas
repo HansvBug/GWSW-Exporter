@@ -11,6 +11,13 @@ interface
 uses classes,sysutils,{obs_prosu,}common.consts;
 
 type
+  {
+    pzmNone = geen z-waarde. dus 2d geometrie
+    pzmWKTGeometry = de z-waarde zoals die in de geometrie is aangetroffen.
+    pzmCalculated = de berekende z-waarde. GWSW schrijft voor bij een put dat de z-waarde de binnen onder kant is. (en dus niet de maaiveldhoogte).
+  }
+  TPutZMode = (pzmNone, pzmWKTGeometry, pzmCalculated);
+
 {$interfaces corba}
   { this is the ancestor }
   ICorba = interface['{3563A63E-8C1A-40E1-9574-3E4171BB3ACF}']
@@ -110,6 +117,8 @@ type
     setIncludePutBegindatum,
     setIncludePutEinddatum,
     setIncludePutMaaiveldhoogte: Boolean;
+    setPutZMode: TPutZMode;
+
     // Export leiding
     setIncludeLeidingLengte,
     setIncludeLeidingBreedte,

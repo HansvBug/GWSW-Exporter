@@ -35,52 +35,52 @@ type
     cbOrganizationName: TComboBox;
     cbOrganizationNameCSV: TComboBox;
     cbUserName: TComboBox;
-    chkIncludeLeidingVerbindingstype: TCheckBox;
     chkGullyCheckAll: TCheckBox;
-    chkMechanicalPipelineCheckAll: TCheckBox;
-    chkManholesCheckAll: TCheckBox;
-    chkIncludePersleidingBobBegin: TCheckBox;
-    chkIncludePersleidingBobEind: TCheckBox;
-    chkIncludePutMaaiveldhoogte: TCheckBox;
-    chkIncludeKolkLengte: TCheckBox;
-    chkIncludeKolkBreedte: TCheckBox;
-    chkIncludeKolkHoogte: TCheckBox;
-    chkIncludeKolkDiameter: TCheckBox;
-    chkIncludeKolkVorm: TCheckBox;
-    chkIncludeKolkMateriaal: TCheckBox;
-    chkIncludeKolkWanddikte: TCheckBox;
     chkIncludeKolkBegindatum: TCheckBox;
+    chkIncludeKolkBreedte: TCheckBox;
+    chkIncludeKolkDiameter: TCheckBox;
     chkIncludeKolkEinddatum: TCheckBox;
-    chkIncludePersleidingLengte: TCheckBox;
-    chkIncludePersleidingHoogte: TCheckBox;
-    chkIncludePersleidingDiameter: TCheckBox;
-    chkIncludePersleidingVorm: TCheckBox;
-    chkIncludePersleidingMateriaal: TCheckBox;
-    chkIncludePersleidingStatusFunctioneren: TCheckBox;
-    chkIncludePersleidingBegindatum: TCheckBox;
-    chkIncludePersleidingEinddatum: TCheckBox;
-    chkIncludeLeidingLengte: TCheckBox;
+    chkIncludeKolkHoogte: TCheckBox;
+    chkIncludeKolkLengte: TCheckBox;
+    chkIncludeKolkMateriaal: TCheckBox;
+    chkIncludeKolkVorm: TCheckBox;
+    chkIncludeKolkWanddikte: TCheckBox;
     chkIncludeLeidingBegindatum: TCheckBox;
-    chkIncludeLeidingEinddatum: TCheckBox;
     chkIncludeLeidingBobBegin: TCheckBox;
     chkIncludeLeidingBobEind: TCheckBox;
     chkIncludeLeidingBreedte: TCheckBox;
-    chkIncludeLeidingHoogte: TCheckBox;
     chkIncludeLeidingDiameter: TCheckBox;
-    chkIncludeLeidingVorm: TCheckBox;
-    chkIncludeLeidingMateriaal: TCheckBox;
+    chkIncludeLeidingEinddatum: TCheckBox;
     chkIncludeLeidingFundering: TCheckBox;
+    chkIncludeLeidingHoogte: TCheckBox;
+    chkIncludeLeidingLengte: TCheckBox;
+    chkIncludeLeidingMateriaal: TCheckBox;
     chkIncludeLeidingStatusFunctioneren: TCheckBox;
+    chkIncludeLeidingVerbindingstype: TCheckBox;
+    chkIncludeLeidingVorm: TCheckBox;
     chkIncludeLeidingWIBONThema: TCheckBox;
-    chkIncludePutLengte: TCheckBox;
-    chkIncludePutBreedte: TCheckBox;
-    chkIncludePutHoogte: TCheckBox;
-    chkIncludePutDiameter: TCheckBox;
-    chkIncludePutMateriaal: TCheckBox;
-    chkIncludePutFundering: TCheckBox;
+    chkIncludePersleidingBegindatum: TCheckBox;
+    chkIncludePersleidingBobBegin: TCheckBox;
+    chkIncludePersleidingBobEind: TCheckBox;
+    chkIncludePersleidingDiameter: TCheckBox;
+    chkIncludePersleidingEinddatum: TCheckBox;
+    chkIncludePersleidingHoogte: TCheckBox;
+    chkIncludePersleidingLengte: TCheckBox;
+    chkIncludePersleidingMateriaal: TCheckBox;
+    chkIncludePersleidingStatusFunctioneren: TCheckBox;
+    chkIncludePersleidingVorm: TCheckBox;
     chkIncludePutBegindatum: TCheckBox;
+    chkIncludePutBreedte: TCheckBox;
+    chkIncludePutDiameter: TCheckBox;
     chkIncludePutEinddatum: TCheckBox;
+    chkIncludePutFundering: TCheckBox;
+    chkIncludePutHoogte: TCheckBox;
+    chkIncludePutLengte: TCheckBox;
+    chkIncludePutMaaiveldhoogte: TCheckBox;
+    chkIncludePutMateriaal: TCheckBox;
     chkIncludePutVorm: TCheckBox;
+    chkManholesCheckAll: TCheckBox;
+    chkMechanicalPipelineCheckAll: TCheckBox;
     chkPipelinesCheckAll: TCheckBox;
     dbgSewerData: TDBGrid;
     DBNavigator: TDBNavigator;
@@ -90,11 +90,11 @@ type
     gbExport: TGroupBox;
     gbExport1: TGroupBox;
     gbGetData: TGroupBox;
-    gbQuery: TGroupBox;
-    gbManholes: TGroupBox;
-    gbPipelines: TGroupBox;
-    gbMechanicalPipeline: TGroupBox;
     gbGully: TGroupBox;
+    gbManholes: TGroupBox;
+    gbMechanicalPipeline: TGroupBox;
+    gbPipelines: TGroupBox;
+    gbQuery: TGroupBox;
     ImageListDbGridSort: TImageList;
     lblSelectedVersion: TLabel;
     lblDatabaseName: TLabel;
@@ -134,6 +134,8 @@ type
     pnlBottom: TPanel;
     pnlMainAllClient: TPanel;
     ProgressBar: TProgressBar;
+    rgPutZMode: TRadioGroup;
+    sbManhole: TScrollBox;
     SplitterDataSettings: TSplitter;
     SplitterdataGrid: TSplitter;
     SplitterMemos: TSplitter;
@@ -202,9 +204,9 @@ type
     procedure miOptionsLanguageENOnClick(Sender: TObject);
     procedure miOptionsLanguageNLOnClick(Sender: TObject);
     procedure dbgSewerDataTitleClick(Column: TColumn);
+
     procedure LoadCsvData(const FileName: String);
     procedure CleanupCurrentCSVData;
-
     procedure AnyExportSettingChange(Sender: TObject);
     procedure SaveAllSettings;
     procedure BindExportCheckboxes;
@@ -984,6 +986,11 @@ begin
       chkIncludePutBegindatum.Checked:= setIncludePutBegindatum;
       chkIncludePutEinddatum.Checked:= setIncludePutEinddatum;
       chkIncludePutMaaiveldhoogte.Checked:= setIncludePutMaaiveldhoogte;
+      if (Ord(setPutZMode) >= 0) and (Ord(setPutZMode) < rgPutZMode.Items.Count) then
+        rgPutZMode.ItemIndex:= Ord(setPutZMode)
+      else
+        rgPutZMode.ItemIndex:= 0;
+
 
       // Leiding
       chkIncludeLeidingLengte.Checked:= setIncludeLeidingLengte;
@@ -1859,6 +1866,7 @@ begin
   lRec.setIncludePutBegindatum:= chkIncludePutBegindatum.Checked;
   lRec.setIncludePutEinddatum:= chkIncludePutEinddatum.Checked;
   lRec.setIncludePutMaaiveldhoogte:= chkIncludePutMaaiveldhoogte.Checked;
+  lRec.setPutZMode:= TPutZMode(rgPutZMode.ItemIndex);
 
   // Export — Leiding
   lRec.setIncludeLeidingLengte:= chkIncludeLeidingLengte.Checked;
@@ -1909,8 +1917,12 @@ var
 begin
   for i:= 0 to ComponentCount - 1 do begin
     lc:= Components[i];
+
     if (lc is TCheckBox) and (Copy(TCheckBox(lc).Name, 1, 10) = 'chkInclude') then  { #note : Let op, van een nieuwe checkbox moet de naam beginnen met: chkInclude }
-      TCheckBox(lc).OnChange:= @AnyExportSettingChange;
+      TCheckBox(lc).OnChange:= @AnyExportSettingChange
+    // Export-radiogroups (naam begint met 'rg')
+    else if (lc is TRadioGroup) and (Copy(TRadioGroup(lc).Name, 1, 2) = 'rg') then
+      TRadioGroup(lc).OnClick:= @AnyExportSettingChange;
   end;
 end;
 

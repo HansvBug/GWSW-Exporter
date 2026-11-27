@@ -1,19 +1,19 @@
 object frmMain: TfrmMain
   Left = 283
-  Height = 912
+  Height = 910
   Top = 131
-  Width = 1430
+  Width = 1478
   Caption = 'dummy'
-  ClientHeight = 912
-  ClientWidth = 1430
+  ClientHeight = 910
+  ClientWidth = 1478
   DesignTimePPI = 144
   Menu = MainMenu1
   LCLVersion = '5.0.1.0'
   object stbInfo: TStatusBar
     Left = 0
     Height = 36
-    Top = 876
-    Width = 1430
+    Top = 874
+    Width = 1478
     Panels = <    
       item
         Width = 1000
@@ -30,7 +30,7 @@ object frmMain: TfrmMain
     Left = 0
     Height = 75
     Top = 0
-    Width = 1430
+    Width = 1478
     Align = alTop
     BevelOuter = bvNone
     Caption = 'pnlMainTop'
@@ -42,19 +42,19 @@ object frmMain: TfrmMain
   object pnlBottom: TPanel
     Left = 0
     Height = 76
-    Top = 800
-    Width = 1430
+    Top = 798
+    Width = 1478
     Align = alBottom
     BevelOuter = bvNone
     Caption = 'pnlBottom'
     ClientHeight = 76
-    ClientWidth = 1430
+    ClientWidth = 1478
     Color = 13006080
     ParentBackground = False
     ParentColor = False
     TabOrder = 2
     object btnClose: TButton
-      Left = 1298
+      Left = 1346
       Height = 38
       Top = 25
       Width = 112
@@ -65,23 +65,23 @@ object frmMain: TfrmMain
   end
   object pnlMainAllClient: TPanel
     Left = 0
-    Height = 725
+    Height = 723
     Top = 75
-    Width = 1430
+    Width = 1478
     Align = alClient
     BevelOuter = bvNone
     Caption = 'pnlMainAllClient'
-    ClientHeight = 725
-    ClientWidth = 1430
+    ClientHeight = 723
+    ClientWidth = 1478
     Color = clSkyBlue
     ParentBackground = False
     ParentColor = False
     TabOrder = 3
     object PageControl1: TPageControl
       Left = 4
-      Height = 717
+      Height = 715
       Top = 4
-      Width = 1422
+      Width = 1470
       ActivePage = tsPrepare
       Align = alClient
       BorderSpacing.Around = 4
@@ -89,30 +89,30 @@ object frmMain: TfrmMain
       TabOrder = 0
       object tsPrepare: TTabSheet
         Caption = 'tsPrepare'
-        ClientHeight = 679
-        ClientWidth = 1414
+        ClientHeight = 677
+        ClientWidth = 1462
         object pnlPrepareMain: TPanel
           Left = 0
-          Height = 679
+          Height = 677
           Top = 0
-          Width = 1414
+          Width = 1462
           Align = alClient
           Caption = 'pnlPrepareMain'
-          ClientHeight = 679
-          ClientWidth = 1414
+          ClientHeight = 677
+          ClientWidth = 1462
           Color = 13006080
           ParentBackground = False
           ParentColor = False
           TabOrder = 0
           object pnlDataSettings: TPanel
             Left = 1
-            Height = 677
+            Height = 675
             Top = 1
             Width = 390
             Align = alLeft
             BevelOuter = bvNone
             Caption = 'pnlDataSettings'
-            ClientHeight = 677
+            ClientHeight = 675
             ClientWidth = 390
             Color = clSkyBlue
             ParentBackground = False
@@ -122,7 +122,7 @@ object frmMain: TfrmMain
             object ProgressBar: TProgressBar
               Left = 8
               Height = 22
-              Top = 641
+              Top = 639
               Width = 366
               Anchors = [akLeft, akRight, akBottom]
               Smooth = True
@@ -133,9 +133,9 @@ object frmMain: TfrmMain
               Height = 592
               Top = 8
               Width = 370
-              ActivePage = tsCsv
+              ActivePage = tsOracle
               Anchors = [akTop, akLeft, akRight]
-              TabIndex = 1
+              TabIndex = 0
               TabOrder = 1
               object tsOracle: TTabSheet
                 Caption = 'tsOracle'
@@ -409,14 +409,14 @@ object frmMain: TfrmMain
           end
           object pnlPrepareData: TPanel
             Left = 399
-            Height = 677
+            Height = 675
             Top = 1
-            Width = 1014
+            Width = 1062
             Align = alClient
             BevelOuter = bvNone
             Caption = 'pnlPrepareData'
-            ClientHeight = 677
-            ClientWidth = 1014
+            ClientHeight = 675
+            ClientWidth = 1062
             Color = 13006080
             ParentBackground = False
             ParentColor = False
@@ -426,12 +426,12 @@ object frmMain: TfrmMain
               Left = 0
               Height = 300
               Top = 0
-              Width = 1014
+              Width = 1062
               Align = alTop
               BevelOuter = bvNone
               Caption = 'pnlDataGrid'
               ClientHeight = 300
-              ClientWidth = 1014
+              ClientWidth = 1062
               Color = clSkyBlue
               ParentBackground = False
               ParentColor = False
@@ -440,7 +440,7 @@ object frmMain: TfrmMain
                 Left = 8
                 Height = 226
                 Top = 16
-                Width = 1002
+                Width = 1050
                 Anchors = [akTop, akLeft, akRight, akBottom]
                 Color = clWindow
                 Columns = <>
@@ -449,7 +449,7 @@ object frmMain: TfrmMain
                 TitleImageList = ImageListDbGridSort
               end
               object btnExportDbgridToCsv: TButton
-                Left = 898
+                Left = 946
                 Height = 38
                 Top = 252
                 Width = 112
@@ -483,21 +483,21 @@ object frmMain: TfrmMain
               Left = 0
               Height = 10
               Top = 300
-              Width = 1014
+              Width = 1062
               Align = alTop
               ResizeAnchor = akTop
               OnMoved = SplitterdataGridMoved
             end
             object pnlProgressExport: TPanel
               Left = 0
-              Height = 367
+              Height = 365
               Top = 310
-              Width = 1014
+              Width = 1062
               Align = alClient
               BevelOuter = bvNone
               Caption = 'pnlProgressExport'
-              ClientHeight = 367
-              ClientWidth = 1014
+              ClientHeight = 365
+              ClientWidth = 1062
               Color = 13006080
               ParentBackground = False
               ParentColor = False
@@ -505,13 +505,13 @@ object frmMain: TfrmMain
               OnResize = pnlProgressExportResize
               object pnlProgress: TPanel
                 Left = 0
-                Height = 367
+                Height = 365
                 Top = 0
                 Width = 500
                 Align = alLeft
                 BevelOuter = bvNone
                 Caption = 'pnlProgress'
-                ClientHeight = 367
+                ClientHeight = 365
                 ClientWidth = 500
                 Color = clSkyBlue
                 ParentBackground = False
@@ -519,7 +519,7 @@ object frmMain: TfrmMain
                 TabOrder = 0
                 object memReportProgress: TMemo
                   Left = 8
-                  Height = 277
+                  Height = 275
                   Top = 40
                   Width = 486
                   Anchors = [akTop, akLeft, akRight, akBottom]
@@ -540,7 +540,7 @@ object frmMain: TfrmMain
                 object lblProgress: TLabel
                   Left = 8
                   Height = 25
-                  Top = 337
+                  Top = 335
                   Width = 88
                   Anchors = [akLeft, akBottom]
                   Caption = 'lblProgress'
@@ -548,30 +548,30 @@ object frmMain: TfrmMain
               end
               object SplitterMemos: TSplitter
                 Left = 500
-                Height = 367
+                Height = 365
                 Top = 0
                 Width = 10
                 OnMoved = SplitterMemosMoved
               end
               object pnlError: TPanel
                 Left = 510
-                Height = 367
+                Height = 365
                 Top = 0
-                Width = 504
+                Width = 552
                 Align = alClient
                 BevelOuter = bvNone
                 Caption = 'pnlError'
-                ClientHeight = 367
-                ClientWidth = 504
+                ClientHeight = 365
+                ClientWidth = 552
                 Color = clSkyBlue
                 ParentBackground = False
                 ParentColor = False
                 TabOrder = 2
                 object memReportError: TMemo
                   Left = 8
-                  Height = 277
+                  Height = 275
                   Top = 40
-                  Width = 490
+                  Width = 538
                   Anchors = [akTop, akLeft, akRight, akBottom]
                   Lines.Strings = (
                     'memReportError'
@@ -587,9 +587,9 @@ object frmMain: TfrmMain
                   Caption = 'lblError'
                 end
                 object btnSaveErrorLog: TButton
-                  Left = 386
+                  Left = 434
                   Height = 38
-                  Top = 321
+                  Top = 319
                   Width = 112
                   Anchors = [akRight, akBottom]
                   Caption = 'btnSaveErrorLog'
@@ -601,7 +601,7 @@ object frmMain: TfrmMain
           end
           object SplitterDataSettings: TSplitter
             Left = 391
-            Height = 677
+            Height = 675
             Top = 1
             Width = 8
             OnMoved = SplitterDataSettingsMoved
@@ -610,490 +610,521 @@ object frmMain: TfrmMain
       end
       object tsExportSettings: TTabSheet
         Caption = 'tsExportSettings'
-        ClientHeight = 679
-        ClientWidth = 1414
+        ClientHeight = 677
+        ClientWidth = 1462
         object pnlSettings: TPanel
           Left = 0
-          Height = 679
+          Height = 677
           Top = 0
-          Width = 1414
+          Width = 1462
           Align = alClient
           BevelOuter = bvNone
           Caption = 'pnlSettings'
-          ClientHeight = 679
-          ClientWidth = 1414
+          ClientHeight = 677
+          ClientWidth = 1462
           ParentBackground = False
           TabOrder = 0
-          object gbManholes: TGroupBox
-            Left = 16
-            Height = 650
-            Top = 16
-            Width = 320
-            Anchors = [akTop, akLeft, akBottom]
-            Caption = 'gbManholes'
-            ClientHeight = 620
-            ClientWidth = 316
+          object sbManhole: TScrollBox
+            Left = 0
+            Height = 677
+            Top = 0
+            Width = 1462
+            HorzScrollBar.Page = 1415
+            VertScrollBar.Page = 656
+            Align = alClient
+            BorderStyle = bsNone
+            ClientHeight = 677
+            ClientWidth = 1462
             ParentBackground = False
             TabOrder = 0
-            object chkIncludePutVorm: TCheckBox
+            object gbManholes: TGroupBox
               Left = 16
-              Height = 29
-              Top = 168
-              Width = 179
-              Caption = 'chkIncludePutVorm'
-              TabOrder = 4
-            end
-            object chkIncludePutLengte: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 8
-              Width = 188
-              Caption = 'chkIncludePutLengte'
+              Height = 656
+              Top = 0
+              Width = 340
+              Caption = 'gbManholes'
+              ClientHeight = 626
+              ClientWidth = 336
+              ParentBackground = False
               TabOrder = 0
+              object chkIncludePutVorm: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 168
+                Width = 179
+                Caption = 'chkIncludePutVorm'
+                TabOrder = 4
+              end
+              object chkIncludePutLengte: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 8
+                Width = 188
+                Caption = 'chkIncludePutLengte'
+                TabOrder = 0
+              end
+              object chkIncludePutBreedte: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 48
+                Width = 195
+                Caption = 'chkIncludePutBreedte'
+                TabOrder = 1
+              end
+              object chkIncludePutHoogte: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 88
+                Width = 196
+                Caption = 'chkIncludePutHoogte'
+                TabOrder = 2
+              end
+              object chkIncludePutDiameter: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 128
+                Width = 207
+                Caption = 'chkIncludePutDiameter'
+                TabOrder = 3
+              end
+              object chkIncludePutMateriaal: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 208
+                Width = 207
+                Caption = 'chkIncludePutMateriaal'
+                TabOrder = 5
+              end
+              object chkIncludePutFundering: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 248
+                Width = 215
+                Caption = 'chkIncludePutFundering'
+                TabOrder = 6
+              end
+              object chkIncludePutBegindatum: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 288
+                Width = 231
+                Caption = 'chkIncludePutBegindatum'
+                TabOrder = 7
+              end
+              object chkIncludePutEinddatum: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 328
+                Width = 221
+                Caption = 'chkIncludePutEinddatum'
+                TabOrder = 8
+              end
+              object chkIncludePutMaaiveldhoogte: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 368
+                Width = 264
+                Caption = 'chkIncludePutMaaiveldhoogte'
+                TabOrder = 9
+              end
+              object chkManholesCheckAll: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 576
+                Width = 196
+                Caption = 'chkManholesCheckAll'
+                TabOrder = 10
+                Visible = False
+              end
+              object rgPutZMode: TRadioGroup
+                Left = 16
+                Height = 110
+                Top = 432
+                Width = 278
+                AutoFill = True
+                Caption = 'Z-waarde Put en Streng'
+                ChildSizing.LeftRightSpacing = 6
+                ChildSizing.EnlargeHorizontal = crsHomogenousChildResize
+                ChildSizing.EnlargeVertical = crsHomogenousChildResize
+                ChildSizing.ShrinkHorizontal = crsScaleChilds
+                ChildSizing.ShrinkVertical = crsScaleChilds
+                ChildSizing.Layout = cclLeftToRightThenTopToBottom
+                ChildSizing.ControlsPerLine = 1
+                ClientHeight = 80
+                ClientWidth = 274
+                Items.Strings = (
+                  'Geen'
+                  'Geometrie'
+                  'Berekend'
+                )
+                ParentBackground = False
+                TabOrder = 11
+              end
             end
-            object chkIncludePutBreedte: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 48
-              Width = 195
-              Caption = 'chkIncludePutBreedte'
+            object gbPipelines: TGroupBox
+              AnchorSideLeft.Side = asrBottom
+              Left = 376
+              Height = 656
+              Top = 0
+              Width = 360
+              BorderSpacing.Left = 15
+              Caption = 'gbPipelines'
+              ClientHeight = 626
+              ClientWidth = 356
+              ParentBackground = False
               TabOrder = 1
+              object chkIncludeLeidingLengte: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 8
+                Width = 219
+                Caption = 'chkIncludeLeidingLengte'
+                TabOrder = 0
+              end
+              object chkIncludeLeidingBreedte: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 48
+                Width = 226
+                Caption = 'chkIncludeLeidingBreedte'
+                TabOrder = 1
+              end
+              object chkIncludeLeidingHoogte: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 88
+                Width = 227
+                Caption = 'chkIncludeLeidingHoogte'
+                TabOrder = 2
+              end
+              object chkIncludeLeidingDiameter: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 128
+                Width = 238
+                Caption = 'chkIncludeLeidingDiameter'
+                TabOrder = 3
+              end
+              object chkIncludeLeidingVorm: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 168
+                Width = 210
+                Caption = 'chkIncludeLeidingVorm'
+                TabOrder = 4
+              end
+              object chkIncludeLeidingMateriaal: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 208
+                Width = 238
+                Caption = 'chkIncludeLeidingMateriaal'
+                TabOrder = 5
+              end
+              object chkIncludeLeidingFundering: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 248
+                Width = 246
+                Caption = 'chkIncludeLeidingFundering'
+                TabOrder = 6
+              end
+              object chkIncludeLeidingStatusFunctioneren: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 288
+                Width = 317
+                Caption = 'chkIncludeLeidingStatusFunctioneren'
+                TabOrder = 7
+              end
+              object chkIncludeLeidingWIBONThema: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 328
+                Width = 278
+                Caption = 'chkIncludeLeidingWIBONThema'
+                TabOrder = 8
+              end
+              object chkIncludeLeidingBegindatum: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 368
+                Width = 262
+                Caption = 'chkIncludeLeidingBegindatum'
+                TabOrder = 9
+              end
+              object chkIncludeLeidingEinddatum: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 408
+                Width = 252
+                Caption = 'chkIncludeLeidingEinddatum'
+                TabOrder = 10
+              end
+              object chkIncludeLeidingBobBegin: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 448
+                Width = 242
+                Caption = 'chkIncludeLeidingBobBegin'
+                TabOrder = 11
+              end
+              object chkIncludeLeidingBobEind: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 488
+                Width = 232
+                Caption = 'chkIncludeLeidingBobEind'
+                TabOrder = 12
+              end
+              object chkPipelinesCheckAll: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 576
+                Width = 188
+                Caption = 'chkPipelinesCheckAll'
+                TabOrder = 13
+                Visible = False
+              end
+              object chkIncludeLeidingVerbindingstype: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 520
+                Width = 296
+                Caption = 'chkIncludeLeidingVerbindingstype'
+                TabOrder = 14
+              end
             end
-            object chkIncludePutHoogte: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 88
-              Width = 196
-              Caption = 'chkIncludePutHoogte'
+            object gbMechanicalPipeline: TGroupBox
+              AnchorSideLeft.Side = asrBottom
+              Left = 760
+              Height = 656
+              Top = 0
+              Width = 320
+              BorderSpacing.Left = 15
+              Caption = 'gbMechanicalPipeline'
+              ClientHeight = 626
+              ClientWidth = 316
+              ParentBackground = False
               TabOrder = 2
+              object chkIncludePersleidingLengte: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 8
+                Width = 248
+                Caption = 'chkIncludePersleidingLengte'
+                TabOrder = 0
+              end
+              object chkIncludePersleidingHoogte: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 48
+                Width = 256
+                Caption = 'chkIncludePersleidingHoogte'
+                TabOrder = 1
+              end
+              object chkIncludePersleidingDiameter: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 88
+                Width = 267
+                Caption = 'chkIncludePersleidingDiameter'
+                TabOrder = 2
+              end
+              object chkIncludePersleidingVorm: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 128
+                Width = 239
+                Caption = 'chkIncludePersleidingVorm'
+                TabOrder = 3
+              end
+              object chkIncludePersleidingMateriaal: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 168
+                Width = 267
+                Caption = 'chkIncludePersleidingMateriaal'
+                TabOrder = 4
+              end
+              object chkIncludePersleidingStatusFunctioneren: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 208
+                Width = 346
+                Caption = 'chkIncludePersleidingStatusFunctioneren'
+                TabOrder = 5
+              end
+              object chkIncludePersleidingBegindatum: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 248
+                Width = 291
+                Caption = 'chkIncludePersleidingBegindatum'
+                TabOrder = 6
+              end
+              object chkIncludePersleidingEinddatum: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 288
+                Width = 281
+                Caption = 'chkIncludePersleidingEinddatum'
+                TabOrder = 7
+              end
+              object chkIncludePersleidingBobBegin: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 328
+                Width = 271
+                Caption = 'chkIncludePersleidingBobBegin'
+                TabOrder = 8
+              end
+              object chkIncludePersleidingBobEind: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 368
+                Width = 261
+                Caption = 'chkIncludePersleidingBobEind'
+                TabOrder = 9
+              end
+              object chkMechanicalPipelineCheckAll: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 576
+                Width = 267
+                Caption = 'chkMechanicalPipelineCheckAll'
+                TabOrder = 10
+                Visible = False
+              end
             end
-            object chkIncludePutDiameter: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 128
-              Width = 207
-              Caption = 'chkIncludePutDiameter'
+            object gbGully: TGroupBox
+              AnchorSideLeft.Side = asrBottom
+              Left = 1096
+              Height = 656
+              Top = 0
+              Width = 319
+              BorderSpacing.Left = 15
+              Caption = 'gbGully'
+              ClientHeight = 626
+              ClientWidth = 315
+              ParentBackground = False
               TabOrder = 3
-            end
-            object chkIncludePutMateriaal: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 208
-              Width = 207
-              Caption = 'chkIncludePutMateriaal'
-              TabOrder = 5
-            end
-            object chkIncludePutFundering: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 248
-              Width = 215
-              Caption = 'chkIncludePutFundering'
-              TabOrder = 6
-            end
-            object chkIncludePutBegindatum: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 288
-              Width = 231
-              Caption = 'chkIncludePutBegindatum'
-              TabOrder = 7
-            end
-            object chkIncludePutEinddatum: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 328
-              Width = 221
-              Caption = 'chkIncludePutEinddatum'
-              TabOrder = 8
-            end
-            object chkIncludePutMaaiveldhoogte: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 368
-              Width = 264
-              Caption = 'chkIncludePutMaaiveldhoogte'
-              TabOrder = 9
-            end
-            object chkManholesCheckAll: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 576
-              Width = 196
-              Caption = 'chkManholesCheckAll'
-              TabOrder = 10
-              Visible = False
-            end
-          end
-          object gbPipelines: TGroupBox
-            AnchorSideLeft.Control = gbManholes
-            AnchorSideLeft.Side = asrBottom
-            Left = 351
-            Height = 650
-            Top = 16
-            Width = 319
-            Anchors = [akTop, akLeft, akBottom]
-            BorderSpacing.Left = 15
-            Caption = 'gbPipelines'
-            ClientHeight = 620
-            ClientWidth = 315
-            ParentBackground = False
-            TabOrder = 1
-            object chkIncludeLeidingLengte: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 8
-              Width = 219
-              Caption = 'chkIncludeLeidingLengte'
-              TabOrder = 0
-            end
-            object chkIncludeLeidingBreedte: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 48
-              Width = 226
-              Caption = 'chkIncludeLeidingBreedte'
-              TabOrder = 1
-            end
-            object chkIncludeLeidingHoogte: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 88
-              Width = 227
-              Caption = 'chkIncludeLeidingHoogte'
-              TabOrder = 2
-            end
-            object chkIncludeLeidingDiameter: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 128
-              Width = 238
-              Caption = 'chkIncludeLeidingDiameter'
-              TabOrder = 3
-            end
-            object chkIncludeLeidingVorm: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 168
-              Width = 210
-              Caption = 'chkIncludeLeidingVorm'
-              TabOrder = 4
-            end
-            object chkIncludeLeidingMateriaal: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 208
-              Width = 238
-              Caption = 'chkIncludeLeidingMateriaal'
-              TabOrder = 5
-            end
-            object chkIncludeLeidingFundering: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 248
-              Width = 246
-              Caption = 'chkIncludeLeidingFundering'
-              TabOrder = 6
-            end
-            object chkIncludeLeidingStatusFunctioneren: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 288
-              Width = 317
-              Caption = 'chkIncludeLeidingStatusFunctioneren'
-              TabOrder = 7
-            end
-            object chkIncludeLeidingWIBONThema: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 328
-              Width = 278
-              Caption = 'chkIncludeLeidingWIBONThema'
-              TabOrder = 8
-            end
-            object chkIncludeLeidingBegindatum: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 368
-              Width = 262
-              Caption = 'chkIncludeLeidingBegindatum'
-              TabOrder = 9
-            end
-            object chkIncludeLeidingEinddatum: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 408
-              Width = 252
-              Caption = 'chkIncludeLeidingEinddatum'
-              TabOrder = 10
-            end
-            object chkIncludeLeidingBobBegin: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 448
-              Width = 242
-              Caption = 'chkIncludeLeidingBobBegin'
-              TabOrder = 11
-            end
-            object chkIncludeLeidingBobEind: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 488
-              Width = 232
-              Caption = 'chkIncludeLeidingBobEind'
-              TabOrder = 12
-            end
-            object chkPipelinesCheckAll: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 576
-              Width = 188
-              Caption = 'chkPipelinesCheckAll'
-              TabOrder = 13
-              Visible = False
-            end
-            object chkIncludeLeidingVerbindingstype: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 520
-              Width = 296
-              Caption = 'chkIncludeLeidingVerbindingstype'
-              TabOrder = 14
-            end
-          end
-          object gbMechanicalPipeline: TGroupBox
-            AnchorSideLeft.Control = gbPipelines
-            AnchorSideLeft.Side = asrBottom
-            Left = 685
-            Height = 650
-            Top = 16
-            Width = 320
-            Anchors = [akTop, akLeft, akBottom]
-            BorderSpacing.Left = 15
-            Caption = 'gbMechanicalPipeline'
-            ClientHeight = 620
-            ClientWidth = 316
-            ParentBackground = False
-            TabOrder = 2
-            object chkIncludePersleidingLengte: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 8
-              Width = 248
-              Caption = 'chkIncludePersleidingLengte'
-              TabOrder = 0
-            end
-            object chkIncludePersleidingHoogte: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 48
-              Width = 256
-              Caption = 'chkIncludePersleidingHoogte'
-              TabOrder = 1
-            end
-            object chkIncludePersleidingDiameter: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 88
-              Width = 267
-              Caption = 'chkIncludePersleidingDiameter'
-              TabOrder = 2
-            end
-            object chkIncludePersleidingVorm: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 128
-              Width = 239
-              Caption = 'chkIncludePersleidingVorm'
-              TabOrder = 3
-            end
-            object chkIncludePersleidingMateriaal: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 168
-              Width = 267
-              Caption = 'chkIncludePersleidingMateriaal'
-              TabOrder = 4
-            end
-            object chkIncludePersleidingStatusFunctioneren: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 208
-              Width = 346
-              Caption = 'chkIncludePersleidingStatusFunctioneren'
-              TabOrder = 5
-            end
-            object chkIncludePersleidingBegindatum: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 248
-              Width = 291
-              Caption = 'chkIncludePersleidingBegindatum'
-              TabOrder = 6
-            end
-            object chkIncludePersleidingEinddatum: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 288
-              Width = 281
-              Caption = 'chkIncludePersleidingEinddatum'
-              TabOrder = 7
-            end
-            object chkIncludePersleidingBobBegin: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 328
-              Width = 271
-              Caption = 'chkIncludePersleidingBobBegin'
-              TabOrder = 8
-            end
-            object chkIncludePersleidingBobEind: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 368
-              Width = 261
-              Caption = 'chkIncludePersleidingBobEind'
-              TabOrder = 9
-            end
-            object chkMechanicalPipelineCheckAll: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 576
-              Width = 267
-              Caption = 'chkMechanicalPipelineCheckAll'
-              TabOrder = 10
-              Visible = False
-            end
-          end
-          object gbGully: TGroupBox
-            AnchorSideLeft.Control = gbMechanicalPipeline
-            AnchorSideLeft.Side = asrBottom
-            Left = 1020
-            Height = 650
-            Top = 16
-            Width = 319
-            Anchors = [akTop, akLeft, akBottom]
-            BorderSpacing.Left = 15
-            Caption = 'gbGully'
-            ClientHeight = 620
-            ClientWidth = 315
-            ParentBackground = False
-            TabOrder = 3
-            object chkIncludeKolkLengte: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 8
-              Width = 196
-              Caption = 'chkIncludeKolkLengte'
-              TabOrder = 0
-            end
-            object chkIncludeKolkBreedte: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 48
-              Width = 203
-              Caption = 'chkIncludeKolkBreedte'
-              TabOrder = 1
-            end
-            object chkIncludeKolkHoogte: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 88
-              Width = 204
-              Caption = 'chkIncludeKolkHoogte'
-              TabOrder = 2
-            end
-            object chkIncludeKolkDiameter: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 128
-              Width = 215
-              Caption = 'chkIncludeKolkDiameter'
-              TabOrder = 3
-            end
-            object chkIncludeKolkVorm: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 168
-              Width = 187
-              Caption = 'chkIncludeKolkVorm'
-              TabOrder = 4
-            end
-            object chkIncludeKolkMateriaal: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 208
-              Width = 215
-              Caption = 'chkIncludeKolkMateriaal'
-              TabOrder = 5
-            end
-            object chkIncludeKolkWanddikte: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 248
-              Width = 229
-              Caption = 'chkIncludeKolkWanddikte'
-              TabOrder = 6
-            end
-            object chkIncludeKolkBegindatum: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 288
-              Width = 239
-              Caption = 'chkIncludeKolkBegindatum'
-              TabOrder = 7
-            end
-            object chkIncludeKolkEinddatum: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 328
-              Width = 229
-              Caption = 'chkIncludeKolkEinddatum'
-              TabOrder = 8
-            end
-            object chkGullyCheckAll: TCheckBox
-              Left = 16
-              Height = 29
-              Top = 576
-              Width = 158
-              Caption = 'chkGullyCheckAll'
-              TabOrder = 9
-              Visible = False
+              object chkIncludeKolkLengte: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 8
+                Width = 196
+                Caption = 'chkIncludeKolkLengte'
+                TabOrder = 0
+              end
+              object chkIncludeKolkBreedte: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 48
+                Width = 203
+                Caption = 'chkIncludeKolkBreedte'
+                TabOrder = 1
+              end
+              object chkIncludeKolkHoogte: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 88
+                Width = 204
+                Caption = 'chkIncludeKolkHoogte'
+                TabOrder = 2
+              end
+              object chkIncludeKolkDiameter: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 128
+                Width = 215
+                Caption = 'chkIncludeKolkDiameter'
+                TabOrder = 3
+              end
+              object chkIncludeKolkVorm: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 168
+                Width = 187
+                Caption = 'chkIncludeKolkVorm'
+                TabOrder = 4
+              end
+              object chkIncludeKolkMateriaal: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 208
+                Width = 215
+                Caption = 'chkIncludeKolkMateriaal'
+                TabOrder = 5
+              end
+              object chkIncludeKolkWanddikte: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 248
+                Width = 229
+                Caption = 'chkIncludeKolkWanddikte'
+                TabOrder = 6
+              end
+              object chkIncludeKolkBegindatum: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 288
+                Width = 239
+                Caption = 'chkIncludeKolkBegindatum'
+                TabOrder = 7
+              end
+              object chkIncludeKolkEinddatum: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 328
+                Width = 229
+                Caption = 'chkIncludeKolkEinddatum'
+                TabOrder = 8
+              end
+              object chkGullyCheckAll: TCheckBox
+                Left = 16
+                Height = 29
+                Top = 576
+                Width = 158
+                Caption = 'chkGullyCheckAll'
+                TabOrder = 9
+                Visible = False
+              end
             end
           end
         end
       end
       object tsQuery: TTabSheet
         Caption = 'tsQuery'
-        ClientHeight = 679
-        ClientWidth = 1414
+        ClientHeight = 677
+        ClientWidth = 1462
         object pnlQuery: TPanel
           Left = 0
-          Height = 679
+          Height = 677
           Top = 0
-          Width = 1414
+          Width = 1462
           Align = alClient
           BevelOuter = bvNone
           Caption = 'pnlQuery'
-          ClientHeight = 679
-          ClientWidth = 1414
+          ClientHeight = 677
+          ClientWidth = 1462
           ParentBackground = False
           TabOrder = 0
           object gbQuery: TGroupBox
             Left = 8
-            Height = 673
+            Height = 671
             Top = 0
-            Width = 1396
+            Width = 1444
             Anchors = [akTop, akLeft, akRight, akBottom]
-            ClientHeight = 643
-            ClientWidth = 1392
+            ClientHeight = 641
+            ClientWidth = 1440
             ParentBackground = False
             TabOrder = 0
             inline SynEditSqlQuery: TSynEdit
               Left = 8
-              Height = 595
+              Height = 593
               Top = 0
-              Width = 1370
+              Width = 1418
               Anchors = [akTop, akLeft, akRight, akBottom]
               Font.Height = 20
               Font.Name = 'Courier New'
@@ -1777,9 +1808,9 @@ object frmMain: TfrmMain
             object btnSaveQuery: TButton
               AnchorSideTop.Control = SynEditSqlQuery
               AnchorSideTop.Side = asrBottom
-              Left = 1264
+              Left = 1312
               Height = 37
-              Top = 604
+              Top = 602
               Width = 114
               Anchors = [akRight, akBottom]
               BorderSpacing.Top = 10
@@ -1792,7 +1823,7 @@ object frmMain: TfrmMain
               AnchorSideTop.Side = asrBottom
               Left = 8
               Height = 36
-              Top = 605
+              Top = 603
               Width = 114
               Anchors = [akTop, akLeft, akBottom]
               BorderSpacing.Top = 10
@@ -1803,7 +1834,7 @@ object frmMain: TfrmMain
             object lblSQLFileLocation: TLabel
               Left = 136
               Height = 25
-              Top = 616
+              Top = 614
               Width = 144
               Anchors = [akLeft, akBottom]
               Caption = 'lblSQLFileLocation'

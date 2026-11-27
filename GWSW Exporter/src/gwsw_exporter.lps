@@ -17,33 +17,33 @@
         <Loaded Value="True"/>
         <LoadedDesigner Value="True"/>
         <UsageCount Value="203"/>
-        <TopLine Value="1855"/>
-        <CursorPos X="83" Y="1877"/>
+        <TopLine Value="976"/>
+        <CursorPos X="41" Y="984"/>
+        <FoldState Value=" T3.60T4 picjY0QQ"/>
       </Unit>
       <Unit>
         <Filename Value="presenters\presenter.main.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="203"/>
-        <EditorIndex Value="4"/>
-        <TopLine Value="113"/>
-        <CursorPos X="69" Y="129"/>
-        <FoldState Value=" T3mN036 PUZ0+"/>
+        <EditorIndex Value="3"/>
+        <TopLine Value="236"/>
+        <CursorPos X="4" Y="265"/>
+        <FoldState Value=" T3mN034 PCK0d"/>
       </Unit>
       <Unit>
         <Filename Value="models\model.base.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="203"/>
-        <EditorIndex Value="6"/>
-        <TopLine Value="112"/>
-        <CursorPos X="5" Y="118"/>
+        <EditorIndex Value="5"/>
+        <CursorPos X="23" Y="19"/>
       </Unit>
       <Unit>
         <Filename Value="common\common.consts.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="203"/>
         <IsVisibleTab Value="True"/>
-        <EditorIndex Value="2"/>
-        <CursorPos X="44" Y="13"/>
+        <EditorIndex Value="1"/>
+        <CursorPos X="39" Y="16"/>
       </Unit>
       <Unit>
         <Filename Value="common\applogging.pas"/>
@@ -55,9 +55,10 @@
         <Filename Value="common\settings.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="202"/>
-        <EditorIndex Value="10"/>
-        <TopLine Value="333"/>
-        <CursorPos X="60" Y="360"/>
+        <EditorIndex Value="9"/>
+        <TopLine Value="330"/>
+        <CursorPos X="6" Y="348"/>
+        <FoldState Value=" T3qU0L1 PZN0O"/>
       </Unit>
       <Unit>
         <Filename Value="common\common.utils.pas"/>
@@ -87,7 +88,7 @@
         <Filename Value="models\model.configure.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="202"/>
-        <EditorIndex Value="7"/>
+        <EditorIndex Value="6"/>
         <FoldState Value=" T3nZ0Bl"/>
       </Unit>
       <Unit>
@@ -98,9 +99,8 @@
       </Unit>
       <Unit>
         <Filename Value="common\querydataprovider.pas"/>
-        <Loaded Value="True"/>
         <UsageCount Value="200"/>
-        <EditorIndex Value="1"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="350"/>
         <CursorPos Y="365"/>
       </Unit>
@@ -108,31 +108,31 @@
         <Filename Value="common\oroxexport.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="200"/>
-        <EditorIndex Value="15"/>
-        <TopLine Value="2506"/>
-        <CursorPos X="24" Y="2512"/>
+        <EditorIndex Value="11"/>
+        <TopLine Value="2684"/>
+        <CursorPos Y="2711"/>
+        <FoldState Value=" T0isFgA02121211[643 PiLidi&apos;"/>
       </Unit>
       <Unit>
         <Filename Value="common\gwswtypes.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="200"/>
         <EditorIndex Value="13"/>
-        <CursorPos X="21" Y="71"/>
+        <TopLine Value="10"/>
+        <CursorPos X="17" Y="44"/>
       </Unit>
       <Unit>
         <Filename Value="common\mappingmanager.pas"/>
-        <Loaded Value="True"/>
         <UsageCount Value="200"/>
-        <EditorIndex Value="12"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="69"/>
         <CursorPos X="44" Y="94"/>
         <FoldState Value=" T3iA07011j"/>
       </Unit>
       <Unit>
         <Filename Value="common\uigwswdataprovider.pas"/>
-        <Loaded Value="True"/>
         <UsageCount Value="200"/>
-        <EditorIndex Value="16"/>
+        <EditorIndex Value="-1"/>
         <CursorPos X="3" Y="12"/>
       </Unit>
       <Unit>
@@ -145,14 +145,15 @@
         <Filename Value="common\gwswvalidation.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="200"/>
-        <EditorIndex Value="17"/>
-        <TopLine Value="52"/>
-        <CursorPos X="3" Y="55"/>
+        <EditorIndex Value="12"/>
+        <CursorPos X="34" Y="19"/>
       </Unit>
       <Unit>
         <Filename Value="common\gwswvalidationconfig.pas"/>
         <UsageCount Value="200"/>
         <EditorIndex Value="-1"/>
+        <TopLine Value="130"/>
+        <CursorPos X="99" Y="139"/>
       </Unit>
       <Unit>
         <Filename Value="common\dbgridhelper.pas"/>
@@ -164,38 +165,37 @@
         <Filename Value="common\exportconfig.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="202"/>
-        <EditorIndex Value="14"/>
-        <TopLine Value="29"/>
-        <CursorPos X="34" Y="45"/>
+        <EditorIndex Value="10"/>
+        <TopLine Value="11"/>
+        <CursorPos X="13" Y="30"/>
       </Unit>
       <Unit>
         <Filename Value="common\csvdataprovider.pas"/>
-        <Loaded Value="True"/>
-        <UsageCount Value="193"/>
-        <EditorIndex Value="11"/>
+        <UsageCount Value="201"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="665"/>
       </Unit>
       <Unit>
         <Filename Value="common\stelselindex.pas"/>
-        <UsageCount Value="109"/>
+        <UsageCount Value="120"/>
         <EditorIndex Value="-1"/>
         <CursorPos X="2" Y="3"/>
       </Unit>
       <Unit>
         <Filename Value="testen_op_windows.txt"/>
-        <UsageCount Value="57"/>
+        <UsageCount Value="68"/>
         <EditorIndex Value="-1"/>
       </Unit>
       <Unit>
         <Filename Value="views\view.about.pas"/>
-        <UsageCount Value="38"/>
+        <UsageCount Value="49"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="71"/>
         <CursorPos Y="87"/>
       </Unit>
       <Unit>
         <Filename Value="views\view.credits.pas"/>
-        <UsageCount Value="35"/>
+        <UsageCount Value="46"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="49"/>
         <CursorPos X="38" Y="72"/>
@@ -246,30 +246,34 @@
         <Filename Value="presenters\presenter.trax.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="100"/>
-        <EditorIndex Value="3"/>
-        <CursorPos X="49" Y="11"/>
+        <EditorIndex Value="2"/>
+        <TopLine Value="275"/>
+        <CursorPos X="50" Y="287"/>
         <FoldState Value=" T7JFG1 PCkIN T3na052 PMD0\"/>
       </Unit>
       <Unit>
         <Filename Value="models\model.decl.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="100"/>
-        <EditorIndex Value="8"/>
-        <FoldState Value=" T3jO03215 PUi20:"/>
+        <EditorIndex Value="7"/>
+        <TopLine Value="54"/>
+        <CursorPos X="18" Y="64"/>
+        <FoldState Value=" T3jQ03215 PUi20/"/>
       </Unit>
       <Unit>
         <Filename Value="models\model.intf.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="100"/>
-        <EditorIndex Value="9"/>
+        <EditorIndex Value="8"/>
       </Unit>
       <Unit>
         <Filename Value="models\model.main.pas"/>
         <Loaded Value="True"/>
         <UsageCount Value="100"/>
-        <EditorIndex Value="5"/>
-        <CursorPos X="133" Y="37"/>
-        <FoldState Value=" T3lE0F13331646 pi5tX036 PVb0H"/>
+        <EditorIndex Value="4"/>
+        <TopLine Value="470"/>
+        <CursorPos X="42" Y="487"/>
+        <FoldState Value=" T3lE0F13331646 pi5tY036 PVb0E"/>
       </Unit>
       <Unit>
         <Filename Value="C:\Lazarus_4.0\lcl\dialogs.pp"/>
@@ -449,127 +453,140 @@
         <TopLine Value="1874"/>
         <CursorPos X="6" Y="1890"/>
       </Unit>
+      <Unit>
+        <Filename Value="C:\Lazarus_50RC1\lcl\include\buttoncontrol.inc"/>
+        <UsageCount Value="10"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="29"/>
+        <CursorPos Y="55"/>
+      </Unit>
+      <Unit>
+        <Filename Value="C:\Lazarus_50RC1\lcl\include\customcheckbox.inc"/>
+        <UsageCount Value="10"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="254"/>
+        <CursorPos Y="279"/>
+      </Unit>
     </Units>
     <JumpHistory HistoryIndex="29">
       <Position>
         <Filename Value="common\settings.pas"/>
-        <Caret Line="266" Column="107" TopLine="240"/>
+        <Caret Line="167" Column="43" TopLine="149"/>
       </Position>
       <Position>
         <Filename Value="common\settings.pas"/>
-        <Caret Line="360" Column="60" TopLine="333"/>
+        <Caret Line="253" Column="43" TopLine="235"/>
       </Position>
       <Position>
-        <Filename Value="common\exportconfig.pas"/>
-        <Caret Line="106" Column="39" TopLine="91"/>
-      </Position>
-      <Position>
-        <Filename Value="common\mappingmanager.pas"/>
-        <Caret Line="95" Column="11" TopLine="71"/>
+        <Filename Value="common\settings.pas"/>
+        <Caret Line="348" Column="6" TopLine="330"/>
       </Position>
       <Position>
         <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="2676" Column="88" TopLine="2674"/>
+        <Caret Line="12" Column="26"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+        <Caret Line="2403" TopLine="2392"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+        <Caret Line="2402" Column="68" TopLine="2391"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+        <Caret Line="1892" TopLine="1873"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+        <Caret Line="61" Column="83" TopLine="45"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+        <Caret Line="1900" Column="143" TopLine="1890"/>
+      </Position>
+      <Position>
+        <Filename Value="models\model.main.pas"/>
+        <Caret Line="487" Column="42" TopLine="470"/>
       </Position>
       <Position>
         <Filename Value="views\view.main.pas"/>
-        <Caret Line="1877" Column="83" TopLine="1853"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="2503" Column="44" TopLine="2482"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="2460" Column="29" TopLine="2452"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="763" TopLine="747"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="1123" Column="5" TopLine="1108"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="801" Column="45" TopLine="785"/>
-      </Position>
-      <Position>
-        <Filename Value="common\uigwswdataprovider.pas"/>
-        <Caret Line="12" Column="3"/>
-      </Position>
-      <Position>
-        <Filename Value="common\mappingmanager.pas"/>
-        <Caret Line="94" Column="44" TopLine="69"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="1125" TopLine="1107"/>
-      </Position>
-      <Position>
-        <Filename Value="common\querydataprovider.pas"/>
-        <Caret Line="366" TopLine="350"/>
-      </Position>
-      <Position>
-        <Filename Value="common\querydataprovider.pas"/>
-        <Caret Line="367" TopLine="350"/>
-      </Position>
-      <Position>
-        <Filename Value="common\querydataprovider.pas"/>
-        <Caret Line="368" TopLine="350"/>
-      </Position>
-      <Position>
-        <Filename Value="common\querydataprovider.pas"/>
-        <Caret Line="369" TopLine="350"/>
-      </Position>
-      <Position>
-        <Filename Value="common\common.consts.pas"/>
-        <Caret Line="13" Column="22"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="1126" Column="79" TopLine="1107"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="1125" TopLine="1107"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="1126" TopLine="1107"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="1127" TopLine="1107"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="1128" TopLine="1107"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="1125" Column="39" TopLine="1107"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="1139" TopLine="1124"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="2519" Column="23" TopLine="2504"/>
-      </Position>
-      <Position>
-        <Filename Value="common\oroxexport.pas"/>
-        <Caret Line="2520" TopLine="2504"/>
+        <Caret Line="990" Column="41" TopLine="971"/>
       </Position>
       <Position>
         <Filename Value="views\view.main.pas"/>
-        <Caret Line="1877" Column="83" TopLine="1853"/>
+        <Caret Line="989" TopLine="973"/>
       </Position>
       <Position>
-        <Filename Value="common\querydataprovider.pas"/>
-        <Caret Line="365" Column="63" TopLine="350"/>
+        <Filename Value="views\view.main.pas"/>
+        <Caret Line="1866" Column="19" TopLine="1848"/>
+      </Position>
+      <Position>
+        <Filename Value="views\view.main.pas"/>
+        <Caret Line="220" Column="6" TopLine="216"/>
+      </Position>
+      <Position>
+        <Filename Value="views\view.main.pas"/>
+        <Caret Line="1921" TopLine="1889"/>
+      </Position>
+      <Position>
+        <Filename Value="views\view.main.pas"/>
+        <Caret Line="1899" Column="73" TopLine="1894"/>
+      </Position>
+      <Position>
+        <Filename Value="views\view.main.pas"/>
+        <Caret Line="1857" Column="96" TopLine="1838"/>
+      </Position>
+      <Position>
+        <Filename Value="views\view.main.pas"/>
+        <Caret Line="992" Column="43" TopLine="975"/>
+      </Position>
+      <Position>
+        <Filename Value="views\view.main.pas"/>
+        <Caret Line="984" Column="41" TopLine="975"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+        <Caret Line="691" Column="14" TopLine="674"/>
+      </Position>
+      <Position>
+        <Filename Value="common\gwswvalidation.pas"/>
+        <Caret Line="40" Column="12" TopLine="22"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+        <Caret Line="691" Column="14" TopLine="674"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+        <Caret Line="62" Column="74" TopLine="34"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+        <Caret Line="2146" Column="67" TopLine="2110"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+        <Caret Line="62" Column="22" TopLine="45"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+        <Caret Line="2304" Column="112" TopLine="2298"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+        <Caret Line="2941" Column="22" TopLine="2930"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+        <Caret Line="2968" Column="56" TopLine="2950"/>
+      </Position>
+      <Position>
+        <Filename Value="common\oroxexport.pas"/>
+        <Caret Line="2667" Column="50" TopLine="2654"/>
       </Position>
     </JumpHistory>
     <RunParams>

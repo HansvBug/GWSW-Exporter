@@ -266,13 +266,53 @@ begin
 end;
 
 function ValidatePutZCoord(const Put: PGWSWPut): TGWSWValidationResult;
+var
+  BinnenOnderkant: Double;
+  MaaiveldFout, ZFout: Boolean;
+  Msg: String;
 begin
-  Result.IsValid:=
-    (Put^.Maaiveldhoogte >= Cfg.MinZCoord) and
-    (Put^.Maaiveldhoogte <= Cfg.MaxZCoord);
+  // Conform RIONED/GWSW-OroX is de Z-waarde van een put de binnenonderkant:
+  // Z = maaiveldhoogte (m) − puthoogte (mm → m).
+  if Put^.Hoogte > 0 then
+    BinnenOnderkant:= Put^.Maaiveldhoogte - (Put^.Hoogte / 1000.0)
+  else
+    // Geen geldige puthoogte (0/negatief): gebruik maaiveldhoogte als
+    // beste benadering. ValidatePutHeight rapporteert dit geval al als fout.
+    BinnenOnderkant:= Put^.Maaiveldhoogte;
 
- if not Result.IsValid then
-   Result.ErrorMsg:= 'Put: Maaiveldhoogte moet tussen ' + cfg.MinZCoord.ToString + ' en ' + cfg.MaxZCoord.ToString + ' liggen. gevonden: ' + put^.Maaiveldhoogte.ToString + ' m.';
+  // Maaiveldhoogte zelf moet ook binnen bereik liggen (wordt als apart
+  // attribuut geëxporteerd als IncludePutMaaiveldhoogte aan staat).
+  MaaiveldFout:= (Put^.Maaiveldhoogte < Cfg.MinZCoord) or
+                  (Put^.Maaiveldhoogte > Cfg.MaxZCoord);
+
+  // De afgeleide Z alleen apart melden als er echt een puthoogte is;
+  // anders is hij identiek aan de maaiveldhoogte en dus dubbel.
+  ZFout:= (Put^.Hoogte > 0) and
+          ((BinnenOnderkant < Cfg.MinZCoord) or
+          (BinnenOnderkant > Cfg.MaxZCoord));
+
+  Result.IsValid:= not (MaaiveldFout or ZFout);
+
+  if Result.IsValid then
+    Result.ErrorMsg:= ''
+  else begin
+    Msg:= '';
+    if MaaiveldFout then
+      Msg:= 'Put: Maaiveldhoogte moet tussen ' + Cfg.MinZCoord.ToString +
+            ' en ' + Cfg.MaxZCoord.ToString + ' liggen. Gevonden: ' +
+            FormatFloat('0.000', Put^.Maaiveldhoogte) + ' m.';
+
+    if ZFout then begin
+      if Msg <> '' then Msg:= Msg + ' | ';
+      Msg:= Msg + 'Put: Z-coördinaat (binnenonderkant) moet tussen ' +
+            Cfg.MinZCoord.ToString + ' en ' + Cfg.MaxZCoord.ToString +
+            ' liggen. Gevonden: ' + FormatFloat('0.000', BinnenOnderkant) +
+            ' m (maaiveld=' + FormatFloat('0.000', Put^.Maaiveldhoogte) +
+            ' m, hoogte=' + Put^.Hoogte.ToString + ' mm).';
+    end;
+
+    Result.ErrorMsg:= Msg;
+  end;
 end;
 
 {$EndRegion Kolk}

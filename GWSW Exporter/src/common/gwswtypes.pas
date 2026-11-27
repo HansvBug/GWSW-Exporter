@@ -41,6 +41,7 @@ type
     HasOrientation: Boolean;
     WKTGeometry: String;  // Bewaar de originele WKT
     HasWKTGeometry: Boolean; // Flag om aan te geven of WKT beschikbaar is
+    ExportZvalue: Boolean;
   end;
 
   // Rioolstreng / vrijvervalleiding

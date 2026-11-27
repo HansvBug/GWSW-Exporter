@@ -111,6 +111,12 @@ chkIncludePutFundering=Fundering
 chkIncludePutBegindatum=Begindatum
 chkIncludePutEinddatum=Einddatum
 chkIncludePutMaaiveldhoogte=Maaiveldhoogte
+chkIncludePutZas=Z-as
+
+chkManholesCheckAll=Selecteer alles
+chkPipelinesCheckAll=Selecteer alles
+chkMechanicalPipelineCheckAll=Selecteer alles
+chkGullyCheckAll=Selecteer alles
 
 gbPipelines=Vrijvervalleidingen
 chkIncludeLeidingLengte=Lengte

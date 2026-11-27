@@ -13,7 +13,7 @@ uses
 type
   { TExportConfig — value-type view op TSettingsRec.
     Wordt door TOroxExport als parameter gebruikt (read-only).
-    De enige bron van waarheid is TSettingsRec; deze record wordt
+    De enige bron van waarheid is TSettingsRec; dit record wordt
     uitsluitend gevuld via ExportConfigFromSettings(). }
   TExportConfig = record
     // Put attributen
@@ -27,6 +27,7 @@ type
     IncludePutMaaiveldhoogte,
     IncludePutBegindatum,
     IncludePutEinddatum: Boolean;
+    PutZMode: TPutZMode;
 
     // Leiding attributen
     IncludeLeidingLengte,
@@ -89,6 +90,7 @@ begin
   Result.IncludePutMaaiveldhoogte:= S.setIncludePutMaaiveldhoogte;
   Result.IncludePutBegindatum:= S.setIncludePutBegindatum;
   Result.IncludePutEinddatum:= S.setIncludePutEinddatum;
+  Result.PutZMode:= S.setPutZMode;
 
   // Leiding
   Result.IncludeLeidingLengte:= S.setIncludeLeidingLengte;
